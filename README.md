@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
-    <img alt="Huy Tuan — Full stack software - AI engineer (Tokyo/Hanoi)" src="profile/cards/header-light.svg" width="100%">
+    <img alt="Huy Tuan — Fullstack Software-AI-Security Engineer (Tokyo/Hanoi)" src="profile/cards/header-light.svg" width="100%">
   </picture>
 </p>
 
