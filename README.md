@@ -26,12 +26,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-    <img alt="GitHub stats for huyt39 (sample data)" src="profile/cards/stats-light.svg" width="49%">
+    <img alt="GitHub stats for huyt39" src="profile/cards/stats-light.svg" width="49%">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
-    <img alt="Top languages for huyt39 (sample data)" src="profile/cards/languages-light.svg" width="49%">
+    <img alt="Top languages for huyt39" src="profile/cards/languages-light.svg" width="49%">
   </picture>
 </p>
 
@@ -39,7 +39,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
-    <img alt="Contribution calendar and streak for huyt39 (sample data)" src="profile/cards/streak-light.svg" width="100%">
+    <img alt="Contribution calendar and streak for huyt39" src="profile/cards/streak-light.svg" width="100%">
   </picture>
 </p>
 
