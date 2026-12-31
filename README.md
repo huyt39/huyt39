@@ -24,9 +24,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-dark.svg?v=f787f9e">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-light.svg?v=a81dc4f">
-    <img alt="GitHub stats for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-light.svg?v=a81dc4f" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-dark.svg?v=a04b3be">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-light.svg?v=598b3de">
+    <img alt="GitHub stats for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/stats-light.svg?v=598b3de" width="49%">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/languages-dark.svg?v=b8f2818">
@@ -37,9 +37,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-dark.svg?v=839f57b">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=5b76895">
-    <img alt="Contribution calendar and streak for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=5b76895" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-dark.svg?v=c8d4d8a">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=e72cdcd">
+    <img alt="Contribution calendar and streak for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=e72cdcd" width="100%">
   </picture>
 </p>
 
