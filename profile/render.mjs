@@ -1703,17 +1703,28 @@ async function renderFooter(config, palette, mode) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// README.md Generator
+// README.md Generator (with content-hash cache busting)
 // ─────────────────────────────────────────────────────────────
-function pictureTag(name, alt, width) {
+function cardUrl(config, name, mode, hashes) {
+  const repo = process.env.GITHUB_REPOSITORY || `${config.username}/${config.username}`;
+  const branch = process.env.GITHUB_REF_NAME || 'main';
+  const file = `${name}-${mode}.svg`;
+  const v = hashes.get(file);
+  const query = v ? `?v=${v}` : '';
+  return `https://raw.githubusercontent.com/${repo}/${branch}/profile/cards/${file}${query}`;
+}
+
+function pictureTag(config, name, alt, width, hashes) {
+  const darkUrl = cardUrl(config, name, 'dark', hashes);
+  const lightUrl = cardUrl(config, name, 'light', hashes);
   return `<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
-    <img alt="${esc(alt)}" src="profile/cards/${name}-light.svg" width="${width}">
+    <source media="(prefers-color-scheme: dark)" srcset="${darkUrl}">
+    <source media="(prefers-color-scheme: light)" srcset="${lightUrl}">
+    <img alt="${esc(alt)}" src="${lightUrl}" width="${width}">
   </picture>`;
 }
 
-function buildReadme(config, data) {
+function buildReadme(config, data, hashes = new Map()) {
   const isSample = data.source !== 'github';
   const projects = config.projects || [];
   const links = config.links || [];
@@ -1722,40 +1733,40 @@ function buildReadme(config, data) {
   for (let i = 0; i < projects.length; i += 2) {
     const pair = projects.slice(i, i + 2).map((p, off) => {
       const idx = i + off + 1;
-      return `  <a href="${p.url}">${pictureTag(`project-${idx}`, `${p.name} — ${p.description}`, '49%')}</a>`;
+      return `  <a href="${p.url}">${pictureTag(config, `project-${idx}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`;
     });
     projectRows.push(`<p align="center">\n${pair.join('\n')}\n</p>`);
   }
 
   const linksRow = links.length
     ? `<p align="center">\n${links
-        .map((l, idx) => `  <a href="${l.url}">${pictureTag(`link-${idx + 1}`, `${l.label}: ${l.handle || l.url}`, '23%')}</a>`)
+        .map((l, idx) => `  <a href="${l.url}">${pictureTag(config, `link-${idx + 1}`, `${l.label}: ${l.handle || l.url}`, '23%', hashes)}</a>`)
         .join('\n')}\n</p>`
     : '';
 
   return `<p align="center">
-  ${pictureTag('header', `${config.name} — ${config.role} (${config.location})`, '100%')}
+  ${pictureTag(config, 'header', `${config.name} — ${config.role} (${config.location})`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureTag('about', `About ${config.name} as a git log graph`, '100%')}
+  ${pictureTag(config, 'about', `About ${config.name} as a git log graph`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureTag('stack', `Tech stack: ${(config.stack || []).map((s) => s.name).join(', ')}`, '100%')}
+  ${pictureTag(config, 'stack', `Tech stack: ${(config.stack || []).map((s) => s.name).join(', ')}`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureTag('stats', `GitHub stats for ${config.username}${isSample ? ' (sample data)' : ''}`, '49%')}
-  ${pictureTag('languages', `Top languages for ${config.username}${isSample ? ' (sample data)' : ''}`, '49%')}
+  ${pictureTag(config, 'stats', `GitHub stats for ${config.username}${isSample ? ' (sample data)' : ''}`, '49%', hashes)}
+  ${pictureTag(config, 'languages', `Top languages for ${config.username}${isSample ? ' (sample data)' : ''}`, '49%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureTag('streak', `Contribution calendar and streak for ${config.username}${isSample ? ' (sample data)' : ''}`, '100%')}
+  ${pictureTag(config, 'streak', `Contribution calendar and streak for ${config.username}${isSample ? ' (sample data)' : ''}`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureTag('projects-heading', 'Projects', '100%')}
+  ${pictureTag(config, 'projects-heading', 'Projects', '100%', hashes)}
 </p>
 
 ${projectRows.join('\n\n')}
@@ -1763,7 +1774,7 @@ ${projectRows.join('\n\n')}
 ${linksRow}
 
 <p align="center">
-  ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
+  ${pictureTag(config, 'footer', 'git push origin main — Everything up-to-date', '100%', hashes)}
 </p>
 `;
 }
@@ -1779,10 +1790,13 @@ async function main() {
   await mkdir(CARDS_DIR, { recursive: true });
 
   const written = [];
+  const hashes = new Map();
   const writeCard = async (baseName, mode, svg) => {
-    const file = path.join(CARDS_DIR, `${baseName}-${mode}.svg`);
+    const fileName = `${baseName}-${mode}.svg`;
+    const file = path.join(CARDS_DIR, fileName);
     await writeFile(file, svg, 'utf8');
-    written.push({ file: `${baseName}-${mode}.svg`, bytes: Buffer.byteLength(svg) });
+    hashes.set(fileName, shortHash(svg));
+    written.push({ file: fileName, bytes: Buffer.byteLength(svg) });
   };
 
   for (const mode of ['light', 'dark']) {
@@ -1806,7 +1820,7 @@ async function main() {
     await writeCard('footer', mode, await renderFooter(config, palette, mode));
   }
 
-  const readme = buildReadme(config, data);
+  const readme = buildReadme(config, data, hashes);
   await writeFile(README_PATH, readme, 'utf8');
 
   const totalKb = (written.reduce((s, f) => s + f.bytes, 0) / 1024).toFixed(1);
