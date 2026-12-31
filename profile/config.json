@@ -1,17 +1,17 @@
 {
   "username": "huyt39",
   "name": "Huy Tuan",
-  "role": "Full stack software - AI engineer",
+  "role": "Fullstack Software-AI-Security Engineer",
   "location": "Tokyo/Hanoi",
   "photo": "avatar.jpg",
   "about": [
     {
       "date": "Today",
-      "message": "I'm building AI Agent and Computer Vision System as well as web/app product"
+      "message": "I'm building AI Agent and Computer Vision System as well as Web/App Product"
     },
     {
       "date": "This week",
-      "message": "I'm learning AI, MLOps and Cloud"
+      "message": "Currently learning AI, MLOps and Cloud - Interested in Fintech/AI-powered Product"
     },
     {
       "date": "2022",
@@ -19,22 +19,70 @@
     }
   ],
   "stack": [
-    { "name": "FastAPI", "icon": "fastapi" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "MongoDB", "icon": "mongodb" },
-    { "name": "React Native", "icon": "react" },
-    { "name": "ReactJS", "icon": "react" },
-    { "name": "NextJS", "icon": "nextdotjs" },
-    { "name": "NestJS", "icon": "nestjs" },
-    { "name": "TensorFlow", "icon": "tensorflow" },
-    { "name": "PyTorch", "icon": "pytorch" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "Python", "icon": "python" },
-    { "name": "Java", "icon": "openjdk" },
-    { "name": "NodeJS", "icon": "nodedotjs" },
-    { "name": "HTML", "icon": "html5" },
-    { "name": "CSS", "icon": "css" },
-    { "name": "JavaScript", "icon": "javascript" }
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "React Native",
+      "icon": "react"
+    },
+    {
+      "name": "ReactJS",
+      "icon": "react"
+    },
+    {
+      "name": "NextJS",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "NestJS",
+      "icon": "nestjs"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "PyTorch",
+      "icon": "pytorch"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Java",
+      "icon": "openjdk"
+    },
+    {
+      "name": "NodeJS",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "HTML",
+      "icon": "html5"
+    },
+    {
+      "name": "CSS",
+      "icon": "css"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    }
   ],
   "projects": [
     {
@@ -42,28 +90,44 @@
       "url": "https://github.com/huyt39/reid-graduation-thesis",
       "description": "End-to-end person re-identification pipeline focusing on occlusion, built with microservices and hybrid edge-server architecture.",
       "language": "Python",
-      "tags": ["Vision", "Microservices", "Edge AI"]
+      "tags": [
+        "Vision",
+        "Microservices",
+        "Edge AI"
+      ]
     },
     {
       "name": "AOV-Social-Platform",
       "url": "https://github.com/huyt39/AOV-Social-Platform",
       "description": "Social platform for Vietnam's Arena of Valor community, built for Web Technologies & E-Service at HUST.",
       "language": "Python",
-      "tags": ["Full Stack", "Social", "HUST"]
+      "tags": [
+        "Full Stack",
+        "Social",
+        "HUST"
+      ]
     },
     {
       "name": "Fake-Fingerprints-on-Materials-Generation",
       "url": "https://github.com/huyt39/Fake-Fingerprints-on-Materials-Generation",
       "description": "Synthetic fingerprint generation across materials with style control, dataset augmentation, and StyleGAN2-ADA.",
       "language": "Python",
-      "tags": ["PyTorch", "StyleGAN2", "Vision"]
+      "tags": [
+        "PyTorch",
+        "StyleGAN2",
+        "Vision"
+      ]
     },
     {
       "name": "HH-company",
       "url": "https://github.com/huyt39/HH-company",
       "description": "Full-stack company website and admin CMS for Hoa Hoang Intra Co., Ltd using FastAPI, MongoDB, and React.",
       "language": "JavaScript",
-      "tags": ["FastAPI", "MongoDB", "React"]
+      "tags": [
+        "FastAPI",
+        "MongoDB",
+        "React"
+      ]
     }
   ],
   "links": [
@@ -86,14 +150,26 @@
       "border": "#EAD3CC",
       "text": "#1E0B0C",
       "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
     },
     "dark": {
       "card": "#140A0B",
       "border": "#2E1A1C",
       "text": "#FBF3EC",
       "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
     }
   }
 }
