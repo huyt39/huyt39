@@ -37,9 +37,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-dark.svg?v=fa52045">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=e597ca2">
-    <img alt="Contribution calendar and streak for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=e597ca2" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-dark.svg?v=d9aba39">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=6473137">
+    <img alt="Contribution calendar and streak for huyt39" src="https://raw.githubusercontent.com/huyt39/huyt39/main/profile/cards/streak-light.svg?v=6473137" width="100%">
   </picture>
 </p>
 
